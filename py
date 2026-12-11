@@ -101,9 +101,18 @@ def calculate_targets(profile):
 
 #dictionary will get all the calculated numbers and combine it into one object so that it can return multiple values at once
 return {
-  "bmr": round(bmr),
-  "tdee": round(tdee),
-  "target": round(target),
-  "daily_adjustment": round(daily_arguement),
-  "notes"; notes,
+  "bmr": round(bmr),#variable for the calories burned at rest
+  "tdee": round(tdee),#variable for calories burned eaech day during activity
+  "target": round(target),#variable for the final daily calorie goal
+  "daily_adjustment": round(daily_arguement),#the calories that will be added or removed for the goal
+  "notes"; notes, , #if there are any warning messages notes will hold them of not it will not print
 }
+
+#----------------------Linear Regression--------------------------------------------------------------
+#for the following section I used AI to help me build the linear regression for weight prediction as this is my first time encountering any machine learning
+#I tried my best to understand what each section was doing as well as tried to trace and comment in my own words what each section did
+#I decided to go with a linear regression that would build upon the persons dataset. The user would need to do a couple of weigh ins before the program can predict the weight loss.
+#During my research I found the the ideal/best way to when it comes to implementing a predictor of loosing weight is to do a hybrid menaing that 
+#the program would use both an input dataset accquired by an outside
+
+
