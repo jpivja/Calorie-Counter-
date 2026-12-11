@@ -82,7 +82,7 @@ def calculate_bmr(weight_lb, height_in, age, sex):
 #calculting the the calories
 def calculate_targets(profile):
     
-    # follwoing will calculate and return a library of the calories burned at rest with input information from user
+    # following will calculate and return a library of the calories burned at rest with input information from user
     bmr = calculate_bmr(profile["weight_lb"], profile["height_in"],
                         profile["age"], profile["sex"])
     # TDEE = Total Daily Energy Expenditure BMR scaled by activity level choosen above
@@ -98,3 +98,12 @@ def calculate_targets(profile):
     if target < floor:
         notes.append(f"Target raised to the safe minimum of {floor} kcal/day.")
         target = floor
+
+#dictionary will get all the calculated numbers and combine it into one object so that it can return multiple values at once
+return {
+  "bmr": round(bmr),
+  "tdee": round(tdee),
+  "target": round(target),
+  "daily_adjustment": round(daily_arguement),
+  "notes"; notes,
+}
