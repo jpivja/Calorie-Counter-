@@ -23,6 +23,47 @@ goals = {
     "6": {"name": "Gain weight (moderate, 1 lb/wk)", "lb_per_week": 1.0},
 }
 
+#needed for mathimatical calculations later on 
+#one pound of body weight is about 3500 calories
+KCAL_PER_LB = 3500
+
+#following dictionary will define the minimum calories for men and females
+MIN_CALORIES = {"men":1500, "female": 1200}
+
+#variables will help with the conversion between KG and LBS as well as CM and INCHES
+KG_PER_LB = 0.453592
+CM_PER_INCH = 2.54
+
+#following function will keep askign user to enter a valid input, there will be a loop until the proper information is entered
+def ask_float(prompt, low, high):
+  #while statement will loop until a valid input is entered
+  while True:
+    #will try and catch if there is an error it will print error message
+    try:
+      #will convert a text to a decimal number
+      value = float(input(prompt))
+      #will verify that the value is within the allowed range
+      if low <= value <= high:
+        #will exit the function with the value 
+        return value
+      print(f"Please value a value between {low} and {high}. ")
+    expect ValueError:
+    #an error will print if user does not enter a valid input
+      print(" That's not a number, please try again.")
+
+#following function will ensure that the user enter a valid choice when prompted
+def ask_choice(prompt, valid_options):
+  #while statement will loop until a valid input is entered
+  while True:
+    #.strip() will remove extra spaces and .loop() will make the input case insensitive
+    choice = input(prompt).strip().lower()
+    #if will amek sure that the amswer is a valid option choosen by the user
+    if choice in valid_options:
+      return choice
+    #will print the following message if it is not valid
+    print(f" Please choose one of: {', '.join(valid_options)}")
+
+
 #function that will start the calorie intake using BMR
 #need to convert from lbs to kg and inches to cm
 #different values from men to female
