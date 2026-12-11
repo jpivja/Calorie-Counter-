@@ -109,10 +109,88 @@ return {
 }
 
 #----------------------Linear Regression--------------------------------------------------------------
-#for the following section I used AI to help me build the linear regression for weight prediction as this is my first time encountering any machine learning
+#For the following section I used AI to help me build the linear regression for weight prediction as this is my first time encountering any machine learning
 #I tried my best to understand what each section was doing as well as tried to trace and comment in my own words what each section did
 #I decided to go with a linear regression that would build upon the persons dataset. The user would need to do a couple of weigh ins before the program can predict the weight loss.
-#During my research I found the the ideal/best way to when it comes to implementing a predictor of loosing weight is to do a hybrid menaing that 
-#the program would use both an input dataset accquired by an outside
+#During my research I found that the ideal/best way to when it comes to implementing a predictor of loosing weight is to do a hybrid meaning that 
+#the program would use both an input dataset accquired by an outside source and use weighin dataset from the user to better predict their accuracy of losing weight
+
+
+
+#following function will print the calorie plan for the target goal and the macronutirent breakdown for the individual
+def print_targets(profile, results):
+    print("\n=== Your Calorie Plan ===")
+    print(f"Goal               : {profile['goal_name']}")
+    print(f"BMR                : {results['bmr']} kcal/day (calories at rest)")
+    print(f"Maintenance (TDEE) : {results['tdee']} kcal/day")
+    print(f"Daily adjustment   : {results['daily_adjustment']:+d} kcal")  # + / - sign for surplus or defiect
+    print(f"TARGET             : {results['target']} kcal/day")
+    # print any warnings collected earlier if they are any
+    for note in results["notes"]: 
+        print(f"  * {note}")
+
+    #dictionary macros will divide the nutrients between protein carbs and fat and return each as a tuple 
+    macros = {"Protein": (0.30, 4), "Carbs": (0.40, 4), "Fat": (0.30, 9)}
+
+    #following lambda function will convert the daily calories into grams of food
+    to_grams = lambda share, kcal_per_g: results["target"] * share / kcal_per_g
+
+    print("\nSuggested macros:")
+    #for loop will go through the macros and to_grams dictionaries and will print the results
+    for name, (share, kcal_per_g) in macros.items():  # will unpack key and tuple together
+        # :<8 will left-aligns the name in 8 spaces for easier readability
+        print(f"  {name:<8}: {to_grams(share, kcal_per_g):.0f} g")
+      
+#following function will hold the profile for the user 
+def setup_profile():
+    print("\n--- Profile Setup ---")
+    #here it will ask user for input and return the profile as a dictionary
+    sex = ask_choice("Sex (for BMR formula) [male/female]: ", ["male", "female"])
+    age = ask_float("Age (years): ", 15, 100) #the range user is able to enter 
+    weight_lb = ask_float("Current weight (lb): ", 66, 660)#the range user is able to enter
+    height_in = ask_float("Height (inches): ", 48, 90)#height allowed to be entered
+  #the activity menu will be continuously displayed to users by looping over the activity levels dictionary
+    print("\nActivity level:")
+    for key, (label, _) in ACTIVITY_LEVELS.items():  # the '_' will ignore the multiplier here
+        print(f"  {key}. {label}")
+        #will use ask choice to ensure that the acivitys are within range
+    activity = ask_choice("Choose 1-5: ", list(ACTIVITY_LEVELS)) 
+  #the goal menu will be printed with the following for loop 
+    print("\nWeight goal:")
+    for key, info in GOALS.items():
+        print(f"  {key}. {info['name']}")
+    goal_key = ask_choice("Choose 1-6: ", list(GOALS))
+    goal = GOALS[goal_key]  # will look at the chosen goal's dictionary
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
