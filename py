@@ -100,7 +100,7 @@ def calculate_targets(profile):
         target = floor
 
 #dictionary will get all the calculated numbers and combine it into one object so that it can return multiple values at once
-  return {
+    return {
   "bmr": round(bmr),#variable for the calories burned at rest
   "tdee": round(tdee),#variable for calories burned eaech day during activity
   "target": round(target),#variable for the final daily calorie goal
