@@ -4,17 +4,17 @@ from datetime import date, timedelta
 
 #the following are the dictionaries for the menu prompts that will prompt users for information 
 #activity levels will get the total daily calories a person burns
-activity_levels = {
+ACITIVITY_LEVELS = {
   "1": ("Sedentary (little to no exercise)", 1.2), 
   "2": ("Lightly active (1-3 days/week)", 1.375), 
-  "3"; ("Moderatley active (3-5 days/week)", 1.55), 
+  "3": ("Moderatley active (3-5 days/week)", 1.55), 
   "4": ("Very acive (5-6 days/week)", 1.725),
   "5": ("Highly active (6-7 days/week, training)", 1.9),
 }
 
 #following dictioinary of dictionary will get the goal for the user and the weekely
 # weight change in pounds  
-goals = {
+GOALS = {
     "1": {"name": "Lose weight (slow, 0.5 lb/wk)", "lb_per_week": -0.5},
     "2": {"name": "Lose weight (moderate, 1 lb/wk)", "lb_per_week": -1.0},
     "3": {"name": "Lose weight (fast, 1.5 lb/wk)", "lb_per_week": -1.5},
@@ -47,7 +47,7 @@ def ask_float(prompt, low, high):
         #will exit the function with the value 
         return value
       print(f"Please value a value between {low} and {high}. ")
-    expect ValueError:
+    except ValueError:
     #an error will print if user does not enter a valid input
       print(" That's not a number, please try again.")
 
@@ -76,7 +76,7 @@ def calculate_bmr(weight_lb, height_in, age, sex):
     height_cm = height_in * CM_PER_INCH
     # formula shared by both sexes
     base = 10 * weight_kg + 6.25 * height_cm - 5 * age
-    # for men add 5, for women subtract 161 if men is input then add 5 if women is entered subtract 161
+    # for male add 5, for women subtract 161 if men is input then add 5 if women is entered subtract 161
     return base + 5 if sex == "male" else base - 161
 
 #calculting the the calories
@@ -100,12 +100,12 @@ def calculate_targets(profile):
         target = floor
 
 #dictionary will get all the calculated numbers and combine it into one object so that it can return multiple values at once
-return {
+  return {
   "bmr": round(bmr),#variable for the calories burned at rest
   "tdee": round(tdee),#variable for calories burned eaech day during activity
   "target": round(target),#variable for the final daily calorie goal
   "daily_adjustment": round(daily_arguement),#the calories that will be added or removed for the goal
-  "notes"; notes, , #if there are any warning messages notes will hold them of not it will not print
+  "notes": notes,  #if there are any warning messages notes will hold them of not it will not print
 }
 
 #----------------------Linear Regression--------------------------------------------------------------
@@ -429,7 +429,8 @@ def main():
 #this will make main run only when it is executed directly 
 #will only allow the helper functions to be loaded if it is ran elsewhere
 #implemented for python best practice
-if __name__ == "__main__": 
+if __name__ == "__main__":
+  main()
 
 
 
